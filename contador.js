@@ -22,7 +22,9 @@
     var a=e.target.closest&&e.target.closest('a,[data-res]');if(!a)return;
     var h=a.href||'';
     if(a.hasAttribute('data-res'))return evento('clic-reservar-plaza');
-    if(/utm_campaign=prueba_gratis/.test(h))return evento('clic-prueba-gratis');
+    if(/utm_campaign=prueba_gratis/.test(h)||a.getAttribute('href')==='/prueba')return evento('clic-prueba-gratis');
+    var t=h.match(/^https?:\/\/t\.me\/silenciopositivo_(\w+)/);
+    if(t)return evento('clic-telegram-'+t[1].replace('opos','privado'));
     var m=h.match(/^https?:\/\/(?:www\.|m\.)?(t\.me|instagram|tiktok|youtube|facebook|wa\.me)/);
     if(m)evento('clic-'+m[1].replace('t.me','telegram').replace('wa.me','whatsapp'));
   },true);
