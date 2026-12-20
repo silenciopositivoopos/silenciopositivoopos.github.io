@@ -56,7 +56,7 @@ footer{padding:26px 0;font-size:15px;color:var(--mut)}footer a{color:var(--blue)
 <form id="f" novalidate>
 <div><label class="lb" for="n">Nombre</label><input type="text" id="n" autocomplete="name" maxlength="80"></div>
 <div><label class="lb" for="e">Correo</label><input type="email" id="e" autocomplete="email" maxlength="120"></div>
-<div><label class="lb" for="t">Teléfono</label><input type="tel" inputmode="tel" id="t" autocomplete="tel" maxlength="40"></div>
+<div><label class="lb" for="t">Teléfono <span style="font-weight:400;color:#666">(opcional)</span></label><input type="tel" inputmode="tel" id="t" autocomplete="tel" maxlength="40"></div>
 <input type="text" id="w" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <div><label class="lb" for="o">¿Cómo nos has conocido? <span style="font-weight:400;color:#666">(opcional)</span></label><select id="o"><option value="">Elige una opción</option><option>Telegram</option><option>YouTube</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>Google</option><option>Por la web</option><option>Me lo ha recomendado alguien</option><option>Otro</option></select></div>
 <label class="chk" for="g"><input type="checkbox" id="g"><span>Acepto que Silencio Positivo use estos datos solo para enviarme la información de la clase de prueba y del grupo.</span></label>
@@ -71,9 +71,9 @@ f.addEventListener('submit',ev=>{ev.preventDefault();
  const n=$('n').value.trim(),e=$('e').value.trim(),t=$('t').value.trim();
  if(!n){$('n').focus();return say('Escribe tu nombre.');}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){$('e').focus();return say('Revisa el correo electrónico.');}
- if(t.replace(/\D/g,'').length<9){$('t').focus();return say('Escribe tu teléfono.');}
+ if(t&&t.replace(/\D/g,'').length<9){$('t').focus();return say('Revisa el teléfono o déjalo en blanco.');}
  if(!$('g').checked)return say('Marca la casilla para poder apuntarte.');
- const d={nombre:n,op:'A2 Ayto Madrid',email:e,tel:t,origen:'Clase de prueba',via:'Correo',msj:'[Clase de prueba A2 · lunes 11/01/2027, 18:00-20:00] Se apunta a la clase de prueba.'+($('o').value?' Nos conoció por: '+$('o').value+'.':''),muestra:false,rgpd:true,web:$('w').value};
+ const d={nombre:n,op:'A2 Ayto Madrid',email:e,tel:t||'No indicado',origen:'Clase de prueba',via:'Correo',msj:'[Clase de prueba A2 · lunes 11/01/2027, 18:00-20:00] Se apunta a la clase de prueba.'+($('o').value?' Nos conoció por: '+$('o').value+'.':''),muestra:false,rgpd:true,web:$('w').value};
  if(!/pages\.dev$|silenciopositivo/.test(location.hostname))return say('Vista previa: el formulario funcionará en la página publicada.',true);
  b.disabled=true;b.textContent='Enviando…';say('',true);
  const fin=()=>{b.disabled=false;b.textContent='Apuntarme';};
