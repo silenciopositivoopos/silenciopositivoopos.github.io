@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://silenciopositivoopos.github.io/sitemap.xml
